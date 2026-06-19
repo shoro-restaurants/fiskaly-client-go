@@ -46,7 +46,7 @@ client when you need it.
 go get github.com/shoro-restaurants/fiskaly-client-go@latest
 ```
 
-Requires Go 1.24+.
+Requires Go 1.25+.
 
 ## Quick start
 

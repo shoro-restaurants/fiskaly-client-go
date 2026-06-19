@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/shoro-restaurants/fiskaly-client-go/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
+  - name: fiskaly API documentation
+    url: https://developer.fiskaly.com
+    about: Questions about the SIGN IT API itself (not this client).

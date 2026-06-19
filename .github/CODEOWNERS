@@ -1,0 +1,5 @@
+# Default owners for everything in the repo.
+* @FedeBev
+
+# The generated client must not be hand-edited; changes flow through the spec.
+/signit/genapi/ @FedeBev

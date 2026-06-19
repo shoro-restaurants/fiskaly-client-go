@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in the client behaves incorrectly.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options: [test, live]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Expected vs actual behavior. Include the operation and, for API errors, the APIError.TraceID. Do NOT paste secrets or tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      render: go
+  - type: input
+    id: go
+    attributes:
+      label: Go version
+      placeholder: go version go1.24.0

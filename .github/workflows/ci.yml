@@ -28,15 +28,8 @@ jobs:
         run: |
           unformatted=$(gofmt -l $(git ls-files '*.go' | grep -v '\.gen\.go$'))
           if [ -n "$unformatted" ]; then
-            echo "These files are not gofmt-clean:"; echo "$unformatted"; exit 1
+            echo "::error::These files are not gofmt-clean:"; echo "$unformatted"; exit 1
           fi
-
-      - name: Verify generated client is up to date
-        run: |
-          make gen
-          git diff --exit-status -- signit/genapi || {
-            echo "Generated client is stale; run 'make gen' and commit."; exit 1;
-          }
 
       - name: Build
         run: make build
@@ -47,6 +40,25 @@ jobs:
       - name: Test (race + coverage)
         run: make test
 
+  generate:
+    name: generated client is current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+      - name: Regenerate
+        run: make gen
+      - name: Check for drift
+        run: |
+          if ! git diff --quiet -- signit/genapi; then
+            echo "::error::Generated client is stale; run 'make gen' and commit the result."
+            git --no-pager diff -- signit/genapi
+            exit 1
+          fi
+
   lint:
     name: golangci-lint
     runs-on: ubuntu-latest
@@ -56,6 +68,6 @@ jobs:
         with:
           go-version: stable
           check-latest: true
-      - uses: golangci/golangci-lint-action@v6
+      - uses: golangci/golangci-lint-action@v8
         with:
-          version: latest
+          version: v2.12.2

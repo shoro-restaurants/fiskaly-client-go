@@ -1,0 +1,12 @@
+fiskaly-client-go
+Copyright 2026 Shoro Restaurants
+
+This product includes a vendored copy of the fiskaly SIGN IT OpenAPI
+specification (signit/spec/fiskaly.sign-it.2026-06-01.yaml), used solely to
+generate the API client in signit/genapi. The specification is the property of
+fiskaly GmbH; see https://www.fiskaly.com. The two local modifications applied
+to it are documented in signit/spec/PATCHES.md and are limited to Go code
+generation hints that do not change the API contract.
+
+This product is an independent, community-maintained client and is not an
+official fiskaly product, nor is it endorsed by fiskaly GmbH.

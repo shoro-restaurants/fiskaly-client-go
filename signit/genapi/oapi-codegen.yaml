@@ -1,0 +1,12 @@
+# oapi-codegen configuration for the fiskaly SIGN IT client.
+# Regenerate with `make gen` (or scripts/generate.sh). Do not edit the
+# generated genapi.gen.go by hand — change the vendored spec or this config.
+package: genapi
+output: signit/genapi/genapi.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  # Keep only the types/operations the spec defines; no embedded spec (avoids a
+  # heavy runtime OpenAPI dependency — the SDK does not self-validate).
+  skip-prune: false

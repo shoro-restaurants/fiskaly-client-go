@@ -1,0 +1,34 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - gosec
+    - misspell
+    - revive
+    - unconvert
+  exclusions:
+    # Generated code (genapi.gen.go carries the "Code generated ... DO NOT EDIT"
+    # header) is excluded from linting; fix issues in the spec or templates.
+    generated: lax
+    paths:
+      - signit/genapi
+    rules:
+      # Test doubles intentionally ignore some errors for brevity.
+      - path: _test\.go
+        linters:
+          - gosec
+          - errcheck
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    paths:
+      - signit/genapi
